@@ -1,0 +1,120 @@
+[{
+  "_id": {
+    "$oid": "695a6b6dd6c0186d4eb73451"
+  },
+  "user_id": {
+    "$oid": "695a6b63d6c0186d4eb73450"
+  },
+  "name": "Habeeb",
+  "age": 21,
+  "place": "Hyderabad",
+  "occupation": "Student",
+  "registered_at": {
+    "$date": "2026-01-04T13:30:21.549Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "695ca67b8b79c41509700946"
+  },
+  "user_id": {
+    "$oid": "695ca6638b79c41509700945"
+  },
+  "name": "Allari Snehith",
+  "age": 19,
+  "place": "Thondakoor",
+  "occupation": "Student",
+  "registered_at": {
+    "$date": "2026-01-06T06:06:51.535Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "695ca7fa8b79c4150970094a"
+  },
+  "user_id": {
+    "$oid": "695ca7c38b79c41509700949"
+  },
+  "name": "snehith",
+  "age": 20,
+  "place": "Hyderabad",
+  "occupation": "Student",
+  "registered_at": {
+    "$date": "2026-01-06T06:13:14.844Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "695ca8e48b79c4150970094e"
+  },
+  "user_id": {
+    "$oid": "695ca8b48b79c4150970094d"
+  },
+  "name": "bunny",
+  "age": 20,
+  "place": "Hyderabad",
+  "occupation": "Student",
+  "registered_at": {
+    "$date": "2026-01-06T06:17:08.768Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "695cab338b79c41509700952"
+  },
+  "user_id": {
+    "$oid": "695cab198b79c41509700951"
+  },
+  "name": "vivek",
+  "age": 20,
+  "place": "Hyderabad",
+  "occupation": "Student",
+  "registered_at": {
+    "$date": "2026-01-06T06:26:59.919Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "695cad2e8b79c41509700956"
+  },
+  "user_id": {
+    "$oid": "695cacea8b79c41509700955"
+  },
+  "name": "raju",
+  "age": 55,
+  "place": "kukatpally",
+  "occupation": "teacher",
+  "registered_at": {
+    "$date": "2026-01-06T06:35:26.150Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "695cb67f9830092b20495f1f"
+  },
+  "user_id": {
+    "$oid": "695cb6639830092b20495f1e"
+  },
+  "name": "Vijayakumar",
+  "age": 45,
+  "place": "Hyderabad",
+  "occupation": "Faculty",
+  "registered_at": {
+    "$date": "2026-01-06T07:15:11.571Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "695ce9f29830092b20495f23"
+  },
+  "user_id": {
+    "$oid": "695ce9609830092b20495f22"
+  },
+  "name": "Karumuri Sri Rama Murthy",
+  "age": 52,
+  "place": "Hyderabad",
+  "occupation": "Assistant Professor",
+  "registered_at": {
+    "$date": "2026-01-06T10:54:42.113Z"
+  }
+}]

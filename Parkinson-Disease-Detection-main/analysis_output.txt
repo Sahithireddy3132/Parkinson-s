@@ -1,0 +1,47 @@
+[OK] Database initialized: MongoDB at mongodb://localhost:27017/, Database: parkinson_db
+Finding user with most assessments...
+
+Analyzing data for user: Habeeb_7 (ID: 695a6b63d6c0186d4eb73450)
+Total Assessments: 48
+
+==================================================
+LATEST KEYSTROKE METRICS
+==================================================
+Date: 2026-02-20 05:02:35.618000
+Typing Speed:     42.5 WPM
+Typing Accuracy:  47.9 %
+Mean Hold Time:   77.8 ms
+Mean Flight Time: 92.0 ms
+
+==================================================
+MULTI-CONDITION RISK DASHBOARD
+==================================================
+
+--- DEBUG: ET Risk Factors ---
+Mean Hold Time (mean_ht): 77.78985507246367
+Std Hold Time (std_ht): 18.398350941600405
+Mean Flight Time (mean_ft): 92.00909090909097
+Std Flight Time (std_ft): 88.603765101053
+HT Var Ratio: 0.2365
+FT Var Ratio: 0.9630
+
+--- DEBUG: CD Risk Factors ---
+Delay Factor (mean_ht / 300 * 50): 12.96
+Speeds List (last 10): [40.754367458255075, 121.21212121212125, 41.53743907842269, 117.64705882352958, 142.85714285714275, 39.10934195795497, 100.8403361344538, 160.0000000000001, 80.53691275167785, 42.46262724685249]
+Speed Mean: 95.37
+Speed Std: 45.62
+Long Var Factor: 23.92
+Parkinson's Disease Risk: 7.9%
+Essential Tremor Risk:    36.0%
+Cognitive Decline Risk:   28.2%
+
+==================================================
+PREDICTIVE FORECASTING LAYER
+==================================================
+Trend: INCREASING (Note: Short-term data detected. Capping trend slope.)
+Slope: 0.05479 risk points/day
+
+Projections:
+  - 3 Months: 21.3% Risk
+  - 6 Months: 26.2% Risk
+  - 1 Year: 36.4% Risk

@@ -1,0 +1,357 @@
+[{
+  "_id": {
+    "$oid": "695be708bf0c09373662ceeb"
+  },
+  "mean_hold_time": 88.99999999999997,
+  "std_hold_time": 0,
+  "mean_flight_time": 0,
+  "std_flight_time": 0,
+  "typing_speed_wpm": 134.83146067415737,
+  "typing_accuracy": 0,
+  "tested_at": {
+    "$date": "2026-01-05T16:30:00.613Z"
+  },
+  "user_id": {
+    "$oid": "695a6b63d6c0186d4eb73450"
+  }
+},
+{
+  "_id": {
+    "$oid": "695be7f7bf0c09373662ceed"
+  },
+  "mean_hold_time": 88.99999999999997,
+  "std_hold_time": 0,
+  "mean_flight_time": 0,
+  "std_flight_time": 0,
+  "typing_speed_wpm": 134.83146067415737,
+  "typing_accuracy": 0,
+  "tested_at": {
+    "$date": "2026-01-05T16:33:59.479Z"
+  },
+  "user_id": {
+    "$oid": "695a6b63d6c0186d4eb73450"
+  }
+},
+{
+  "_id": {
+    "$oid": "695be805bf0c09373662ceef"
+  },
+  "mean_hold_time": 88.99999999999997,
+  "std_hold_time": 0,
+  "mean_flight_time": 0,
+  "std_flight_time": 0,
+  "typing_speed_wpm": 134.83146067415737,
+  "typing_accuracy": 0,
+  "tested_at": {
+    "$date": "2026-01-05T16:34:13.309Z"
+  },
+  "user_id": {
+    "$oid": "695a6b63d6c0186d4eb73450"
+  }
+},
+{
+  "_id": {
+    "$oid": "695be85ebf0c09373662cef1"
+  },
+  "mean_hold_time": 88.00000000000009,
+  "std_hold_time": 0,
+  "mean_flight_time": 0,
+  "std_flight_time": 0,
+  "typing_speed_wpm": 136.36363636363626,
+  "typing_accuracy": 0,
+  "tested_at": {
+    "$date": "2026-01-05T16:35:42.037Z"
+  },
+  "user_id": {
+    "$oid": "695a6b63d6c0186d4eb73450"
+  }
+},
+{
+  "_id": {
+    "$oid": "695be886bf0c09373662cef3"
+  },
+  "mean_hold_time": 83.99999999999986,
+  "std_hold_time": 0,
+  "mean_flight_time": 0,
+  "std_flight_time": 0,
+  "typing_speed_wpm": 142.85714285714312,
+  "typing_accuracy": 0,
+  "tested_at": {
+    "$date": "2026-01-05T16:36:22.284Z"
+  },
+  "user_id": {
+    "$oid": "695a6b63d6c0186d4eb73450"
+  }
+},
+{
+  "_id": {
+    "$oid": "695be88ebf0c09373662cef5"
+  },
+  "mean_hold_time": 83.99999999999986,
+  "std_hold_time": 0,
+  "mean_flight_time": 0,
+  "std_flight_time": 0,
+  "typing_speed_wpm": 142.85714285714312,
+  "typing_accuracy": 0,
+  "tested_at": {
+    "$date": "2026-01-05T16:36:30.789Z"
+  },
+  "user_id": {
+    "$oid": "695a6b63d6c0186d4eb73450"
+  }
+},
+{
+  "_id": {
+    "$oid": "695bebccbf0c09373662cef7"
+  },
+  "mean_hold_time": 86.11904761904769,
+  "std_hold_time": 21.751703871540677,
+  "mean_flight_time": 99.14851485148493,
+  "std_flight_time": 103.82624347643535,
+  "typing_speed_wpm": 41.668963236509946,
+  "typing_accuracy": 100,
+  "tested_at": {
+    "$date": "2026-01-05T16:50:20.933Z"
+  },
+  "user_id": {
+    "$oid": "695a6b63d6c0186d4eb73450"
+  }
+},
+{
+  "_id": {
+    "$oid": "695c9596af13d74b8472fbf4"
+  },
+  "mean_hold_time": 93.45669291338604,
+  "std_hold_time": 21.508744204442714,
+  "mean_flight_time": 102.15686274509775,
+  "std_flight_time": 85.07076006248334,
+  "typing_speed_wpm": 37.19431834822082,
+  "typing_accuracy": 96.82539682539682,
+  "tested_at": {
+    "$date": "2026-01-06T04:54:46.267Z"
+  },
+  "user_id": {
+    "$oid": "695a6b63d6c0186d4eb73450"
+  }
+},
+{
+  "_id": {
+    "$oid": "695ca6b68b79c41509700947"
+  },
+  "mean_hold_time": 80.23015873015875,
+  "std_hold_time": 31.55347255269297,
+  "mean_flight_time": 89.31460674157306,
+  "std_flight_time": 68.08448081770266,
+  "typing_speed_wpm": 45.228836374513904,
+  "typing_accuracy": 96.03174603174604,
+  "tested_at": {
+    "$date": "2026-01-06T06:07:50.501Z"
+  },
+  "user_id": {
+    "$oid": "695ca6638b79c41509700945"
+  }
+},
+{
+  "_id": {
+    "$oid": "695ca8328b79c4150970094b"
+  },
+  "mean_hold_time": 81.64084507042266,
+  "std_hold_time": 34.39258468007313,
+  "mean_flight_time": 111.01041666666661,
+  "std_flight_time": 97.0203473924917,
+  "typing_speed_wpm": 38.24314922458873,
+  "typing_accuracy": 37.301587301587304,
+  "tested_at": {
+    "$date": "2026-01-06T06:14:10.957Z"
+  },
+  "user_id": {
+    "$oid": "695ca7c38b79c41509700949"
+  }
+},
+{
+  "_id": {
+    "$oid": "695ca91d8b79c4150970094f"
+  },
+  "mean_hold_time": 85.6370370370372,
+  "std_hold_time": 32.45569228334566,
+  "mean_flight_time": 114.75862068965519,
+  "std_flight_time": 82.2076101180171,
+  "typing_speed_wpm": 37.62629195215422,
+  "typing_accuracy": 89.68253968253968,
+  "tested_at": {
+    "$date": "2026-01-06T06:18:05.279Z"
+  },
+  "user_id": {
+    "$oid": "695ca8b48b79c4150970094d"
+  }
+},
+{
+  "_id": {
+    "$oid": "695cab9f8b79c41509700953"
+  },
+  "mean_hold_time": 83.76923076923099,
+  "std_hold_time": 31.154093066448198,
+  "mean_flight_time": 108.2499999999998,
+  "std_flight_time": 80.74902408886614,
+  "typing_speed_wpm": 33.576548072577,
+  "typing_accuracy": 72.22222222222221,
+  "tested_at": {
+    "$date": "2026-01-06T06:28:47.930Z"
+  },
+  "user_id": {
+    "$oid": "695cab198b79c41509700951"
+  }
+},
+{
+  "_id": {
+    "$oid": "695cad878b79c41509700957"
+  },
+  "mean_hold_time": 86.7225806451614,
+  "std_hold_time": 41.87932517616819,
+  "mean_flight_time": 251.62831858407074,
+  "std_flight_time": 250,
+  "typing_speed_wpm": 23.72902978886267,
+  "typing_accuracy": 28.57142857142857,
+  "tested_at": {
+    "$date": "2026-01-06T06:36:55.665Z"
+  },
+  "user_id": {
+    "$oid": "695cacea8b79c41509700955"
+  }
+},
+{
+  "_id": {
+    "$oid": "695cb39a9830092b20495f14"
+  },
+  "mean_hold_time": 85.81343283582092,
+  "std_hold_time": 28.700763916830965,
+  "mean_flight_time": 123.03030303030322,
+  "std_flight_time": 100.34671757556886,
+  "typing_speed_wpm": 35.638297872340424,
+  "typing_accuracy": 65.87301587301587,
+  "tested_at": {
+    "$date": "2026-01-06T07:02:50.703Z"
+  },
+  "user_id": {
+    "$oid": "695ca8b48b79c4150970094d"
+  }
+},
+{
+  "_id": {
+    "$oid": "695cb3cc9830092b20495f16"
+  },
+  "mean_hold_time": 85.65714285714286,
+  "std_hold_time": 28.250858755233637,
+  "mean_flight_time": 121.38235294117672,
+  "std_flight_time": 99.49185050059259,
+  "typing_speed_wpm": 19.1905692059902,
+  "typing_accuracy": 65.87301587301587,
+  "tested_at": {
+    "$date": "2026-01-06T07:03:40.293Z"
+  },
+  "user_id": {
+    "$oid": "695ca8b48b79c4150970094d"
+  }
+},
+{
+  "_id": {
+    "$oid": "695cb3f79830092b20495f18"
+  },
+  "mean_hold_time": 85.67968749999969,
+  "std_hold_time": 31.67361224114394,
+  "mean_flight_time": 125.34782608695686,
+  "std_flight_time": 120.19580354956767,
+  "typing_speed_wpm": 42.23028703398219,
+  "typing_accuracy": 92.06349206349206,
+  "tested_at": {
+    "$date": "2026-01-06T07:04:23.882Z"
+  },
+  "user_id": {
+    "$oid": "695ca8b48b79c4150970094d"
+  }
+},
+{
+  "_id": {
+    "$oid": "695cb4f59830092b20495f1a"
+  },
+  "mean_hold_time": 85.65648854961773,
+  "std_hold_time": 31.372855236413997,
+  "mean_flight_time": 119.6559139784953,
+  "std_flight_time": 113.3357837771446,
+  "typing_speed_wpm": 5.426865053336555,
+  "typing_accuracy": 92.06349206349206,
+  "tested_at": {
+    "$date": "2026-01-06T07:08:37.363Z"
+  },
+  "user_id": {
+    "$oid": "695cacea8b79c41509700955"
+  }
+},
+{
+  "_id": {
+    "$oid": "695cb54e9830092b20495f1c"
+  },
+  "mean_hold_time": 98.21472392638049,
+  "std_hold_time": 58.616853282374755,
+  "mean_flight_time": 249.39534883720938,
+  "std_flight_time": 250,
+  "typing_speed_wpm": 25.743955566669737,
+  "typing_accuracy": 67.46031746031747,
+  "tested_at": {
+    "$date": "2026-01-06T07:10:06.826Z"
+  },
+  "user_id": {
+    "$oid": "695cacea8b79c41509700955"
+  }
+},
+{
+  "_id": {
+    "$oid": "695cb6c29830092b20495f20"
+  },
+  "mean_hold_time": 76.68253968253946,
+  "std_hold_time": 14.396676641222363,
+  "mean_flight_time": 227.11864406779682,
+  "std_flight_time": 165.82726204951788,
+  "typing_speed_wpm": 36.55175748199004,
+  "typing_accuracy": 97.61904761904762,
+  "tested_at": {
+    "$date": "2026-01-06T07:16:18.127Z"
+  },
+  "user_id": {
+    "$oid": "695cb6639830092b20495f1e"
+  }
+},
+{
+  "_id": {
+    "$oid": "695cea289830092b20495f24"
+  },
+  "mean_hold_time": 118.91428571428571,
+  "std_hold_time": 26.242409981414816,
+  "mean_flight_time": 68.97222222222237,
+  "std_flight_time": 58.17048034828843,
+  "typing_speed_wpm": 48.49884526558891,
+  "typing_accuracy": 47.61904761904761,
+  "tested_at": {
+    "$date": "2026-01-06T10:55:36.175Z"
+  },
+  "user_id": {
+    "$oid": "695ce9609830092b20495f22"
+  }
+},
+{
+  "_id": {
+    "$oid": "695cebb49830092b20495f26"
+  },
+  "mean_hold_time": 124.40799999999972,
+  "std_hold_time": 26.867108813565952,
+  "mean_flight_time": 104.13513513513544,
+  "std_flight_time": 62.890794308591346,
+  "typing_speed_wpm": 47.275363232374175,
+  "typing_accuracy": 96.03174603174604,
+  "tested_at": {
+    "$date": "2026-01-06T11:02:12.489Z"
+  },
+  "user_id": {
+    "$oid": "695ce9609830092b20495f22"
+  }
+}]

@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkinson's Disease Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary-color: #8b5cf6;
+            --background-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --border-color: #e5e7eb;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-full: 9999px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        /* Header Styles */
+        .header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 1rem 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1rem;
+        }
+
+        .header-content h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-content p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .user-info-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 1rem;
+            background: #f9fafb;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-color);
+        }
+
+        .user-info.active {
+            display: flex;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .user-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .user-email {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.375rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #f3f4f6;
+            color: var(--danger-color);
+            border-color: #fee2e2;
+        }
+
+        /* Layout Panels */
+        .panel {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            height: fit-content;
+        }
+
+        /* Left Panel - Testing Area */
+        .target-text-box {
+            background: #f9fafb;
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            font-size: 1rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .typing-area {
+            position: relative;
+        }
+
+        .typing-box {
+            width: 100%;
+            min-height: 200px;
+            padding: 1.25rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            line-height: 1.6;
+            resize: vertical;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .typing-box:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            background: #f9fafb;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .stats span {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Form Controls */
+        .context-form {
+            background: #f9fafb;
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .context-form h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.375rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Buttons */
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.5fr;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            filter: grayscale(100%);
+        }
+
+        .btn-start {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-start:hover:not(:disabled) {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-reset {
+            background: #e5e7eb;
+            color: var(--text-secondary);
+        }
+
+        .btn-reset:hover:not(:disabled) {
+            background: #d1d5db;
+        }
+
+        .btn-analyze {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-analyze:hover:not(:disabled) {
+            background: #059669;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Right Panel - Results */
+        .dashboard-tabs {
+            display: flex;
+            gap: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+        }
+
+        .dashboard-tab {
+            background: none;
+            border: none;
+            padding: 0.75rem 0;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .dashboard-tab:hover {
+            color: var(--primary-color);
+        }
+
+        .dashboard-tab.active {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .dashboard-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-card {
+            background: #fff;
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .metric-unit {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-left: 2px;
+        }
+
+        /* Prediction Card */
+        .prediction-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            color: white;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .prediction-title {
+            font-size: 1rem;
+            font-weight: 500;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .prediction-result {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .prediction-label {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+
+        .confidence-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .medication-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            margin-left: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .medication-badge.adjusted {
+            background: #dcfce7;
+            color: #15803d;
+            border-color: #bbf7d0;
+        }
+
+        .probability-bars {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .probability-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .probability-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .probability-bar-container {
+            flex: 1;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .probability-bar {
+            height: 100%;
+            border-radius: var(--radius-full);
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bar-control {
+            background: #10b981;
+        }
+
+        .bar-parkinsons {
+            background: #ef4444;
+        }
+
+        .probability-label {
+            width: 140px;
+            text-align: right;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .probability-value {
+            width: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        /* Chart Containers */
+        .chart-container {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chart-container h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Timeline */
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            background: #f9fafb;
+            border-radius: var(--radius-md);
+            margin-bottom: 0.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline-date {
+            width: 120px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .timeline-bar {
+            flex: 1;
+            height: 24px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .risk-low {
+            background: var(--success-color);
+        }
+
+        .risk-early {
+            background: var(--warning-color);
+        }
+
+        .risk-moderate {
+            background: #f97316;
+        }
+
+        .risk-high {
+            background: var(--danger-color);
+        }
+
+        /* XAI Styling */
+        .xai-container {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .xai-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.75rem;
+        }
+
+        .xai-icon {
+            font-size: 1.25rem;
+        }
+
+        .xai-title {
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+        }
+
+        .xai-summary {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: rgba(255, 255, 255, 0.95);
+            padding: 0.75rem 1rem;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .xai-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .xai-feature-label {
+            width: 130px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .xai-feature-bar-wrap {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .xai-feature-bar {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: var(--radius-full);
+            transition: width 0.8s ease-out;
+        }
+
+        .xai-feature-value {
+            width: 45px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            text-align: right;
+            color: white;
+        }
+
+        .xai-context {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .xai-context-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.25rem;
+        }
+
+        .xai-context-impact {
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        /* Recommended Action Card */
+        .action-card {
+            margin-top: 1.25rem;
+            padding: 1.25rem 1.5rem;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            text-align: left;
+            display: none;
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .action-card.visible {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Dashboard Modal specific styles */
+        .dashboard-modal-container {
+            max-width: 800px;
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .dashboard-card {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-color);
+        }
+
+        .dashboard-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-card-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .dashboard-risk-score {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .dashboard-progress-bg {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .dashboard-progress-fill {
+            height: 100%;
+            border-radius: var(--radius-full);
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dashboard-status {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.625rem;
+            border-radius: var(--radius-full);
+        }
+
+        .dashboard-status-high {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+
+        .dashboard-status-moderate {
+            background: #ffedd5;
+            color: #f97316;
+        }
+
+        .dashboard-status-stable {
+            background: #dcfce7;
+            color: #10b981;
+        }
+
+        .dashboard-card-desc {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .dashboard-footer {
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .close-modal-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            line-height: 1;
+        }
+
+        .dashboard-loading {
+            grid-column: 1 / -1;
+            padding: 3rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(99, 102, 241, 0.1);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .action-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .action-icon {
+            font-size: 1.1rem;
+        }
+
+        .action-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            opacity: 0.8;
+        }
+
+        .risk-badge-pill {
+            margin-left: auto;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.15rem 0.6rem;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.25);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .action-text {
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        /* Personalized Recommendation Panel */
+        .rec-panel {
+            display: none;
+            margin-top: 1.25rem;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            animation: fadeInUp 0.45s ease-out;
+        }
+
+        .rec-panel.visible {
+            display: block;
+        }
+
+        .rec-panel-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.85rem 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .rec-panel-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+        }
+
+        .rec-panel-badge {
+            margin-left: auto;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.15rem 0.6rem;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.22);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .rec-steps {
+            padding: 1rem 1.25rem;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .rec-step {
+            display: flex;
+            gap: 0.6rem;
+            align-items: flex-start;
+            font-size: 0.85rem;
+            line-height: 1.45;
+        }
+
+        .rec-step-num {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            font-size: 0.65rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+        }
+
+        .rec-alerts {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .rec-alert {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            padding: 0.75rem 1.25rem;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .rec-alert-icon {
+            font-size: 1rem;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .rec-alert-body strong {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .rec-alert.alert-warning {
+            background: rgba(245, 158, 11, 0.22);
+        }
+
+        .rec-alert.alert-danger {
+            background: rgba(239, 68, 68, 0.22);
+        }
+
+        .rec-alert.alert-info {
+            background: rgba(99, 102, 241, 0.22);
+        }
+
+        /* Status & Modals */
+        .status-message {
+            text-align: center;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Auth Modals */
+        .auth-modal,
+        .registration-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .auth-modal.active,
+        .registration-modal.active {
+            display: flex;
+        }
+
+        .auth-form-container,
+        .registration-form-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 440px;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            background: #f3f4f6;
+            padding: 0.25rem;
+            border-radius: var(--radius-md);
+        }
+
+        .auth-tab {
+            text-align: center;
+            padding: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .auth-tab.active {
+            background: white;
+            color: var(--primary-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-hover);
+        }
+
+        /* History Popover */
+        .predictions-history {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 320px;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 1rem;
+            margin-top: 0.5rem;
+            display: none;
+            z-index: 10;
+        }
+
+        .predictions-history.active {
+            display: block;
+        }
+
+        /* ── Daily Check-in Modal ── */
+        .checkin-form-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 420px;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .checkin-header {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .checkin-icon {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .checkin-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .checkin-header p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .checkin-question {
+            margin-bottom: 1.5rem;
+        }
+
+        .checkin-question label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.6rem;
+        }
+
+        .checkin-question .question-sub {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-left: 0.25rem;
+        }
+
+        .med-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .med-option {
+            position: relative;
+        }
+
+        .med-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .med-option label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin: 0;
+        }
+
+        .med-option input[type="radio"]:checked+label {
+            border-color: var(--primary-color);
+            background: #eef2ff;
+            color: var(--primary-color);
+        }
+
+        .range-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .range-row input[type="range"] {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(to right, var(--primary-color) 0%, var(--border-color) 0%);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .range-row input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(99, 102, 241, 0.3);
+        }
+
+        .range-badge {
+            min-width: 36px;
+            height: 36px;
+            border-radius: var(--radius-full);
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-top: 0.35rem;
+            padding: 0 2px;
+        }
+
+        .btn-checkin {
+            width: 100%;
+            padding: 0.875rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .btn-checkin:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        /* Predictive Forecasting Styles */
+        .forecast-container {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .forecast-card {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .forecast-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .forecast-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .forecast-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .forecast-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .forecast-item {
+            background: white;
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .forecast-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .forecast-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .forecast-trend-icon {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .forecast-msg-insufficient {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>
+                    <span style="font-size: 1.2em;">🧠</span>
+                    Parkinson's Prediction
+                </h1>
+                <p>AI-Powered Keystroke Analysis System</p>
+            </div>
+
+            <div class="user-info-container" style="position: relative;">
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">User Name</div>
+                        <div class="user-email" id="userEmail">user@example.com</div>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn" style="margin-right: 0.5rem;">Logout</button>
+                    <button class="logout-btn" id="recentActivityBtn" title="Recent Activity"
+                        style="border: none; background: #f3f4f6; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; padding: 0; margin-right: 0.5rem;">
+                        <span style="font-size: 1.2rem;">🕒</span>
+                    </button>
+                    <button class="logout-btn" id="multiRiskDashboardBtn" title="User Dashboard"
+                        style="border: none; background: var(--primary-color); color: white; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 6px;">
+                        <span style="font-size: 1.2rem;">🎯</span>
+                    </button>
+                </div>
+
+                <!-- Recent Predictions Popover -->
+                <div class="predictions-history" id="predictionsHistory" style="display: none;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-color);">
+                        <h3 style="font-size: 0.875rem; font-weight: 600; margin: 0;">Recent Activity</h3>
+                        <button id="closeActivityBtn"
+                            style="background: none; border: none; font-size: 1.25rem; cursor: pointer; color: var(--text-secondary); line-height: 1;">&times;</button>
+                    </div>
+                    <div id="predictionsList"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Left Panel: Input Area -->
+        <div class="panel left-panel">
+            <div class="target-text-box" id="targetText">
+                The quick brown fox jumps over the lazy dog. Programming is a valuable skill that requires both logical
+                and creative thinking.
+            </div>
+
+            <div class="typing-area">
+                <textarea class="typing-box" id="typingBox" placeholder="Click 'Start Test' and type the text above..."
+                    disabled></textarea>
+            </div>
+
+            <div class="stats">
+                <div>Characters: <span id="charCount">0</span></div>
+                <div>Time: <span id="timer">0.0</span>s</div>
+            </div>
+
+            <!-- Context Form -->
+            <div class="context-form" id="contextForm" style="display: none;">
+                <h3>📊 Additional Context (Optional)</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Medication Taken</label>
+                        <select id="medicationTaken" class="form-control">
+                            <option value="">Select...</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Stress Level (1-5)</label>
+                        <input type="number" id="stressLevel" class="form-control" min="1" max="5" placeholder="1-5">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Anger Level (1-5)</label>
+                        <input type="number" id="angerLevel" class="form-control" min="1" max="5" placeholder="1-5">
+                    </div>
+                    <div class="form-group">
+                        <label>Fatigue Level (1-5)</label>
+                        <input type="number" id="fatigue" class="form-control" min="1" max="5" placeholder="1-5">
+                    </div>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn btn-start" id="startBtn" disabled title="Complete daily check-in first">
+                    <span>▶</span> Start Test
+                </button>
+                <button class="btn btn-reset" id="resetBtn" disabled>
+                    <span>↺</span> Reset
+                </button>
+                <button class="btn btn-analyze" id="analyzeBtn" disabled>
+                    <span>⚡</span> Analyze
+                </button>
+            </div>
+
+            <!-- Predictive Forecasting Layer (Moved to Left Panel) -->
+            <div class="forecast-container" id="forecastSection" style="margin-top: 1.5rem;">
+                <div class="forecast-card">
+                    <div class="forecast-header">
+                        <span style="font-size:1.5rem;">🎯</span>
+                        <div class="forecast-title">Predictive Forecasting Layer</div>
+                    </div>
+                    <p class="forecast-subtitle">“Predicted future risk based on current progression trend”</p>
+
+                    <div id="forecastContent">
+                        <!-- Populated by JS -->
+                        <div class="forecast-msg-insufficient">
+                            Loading trajectory data...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Future Risk Trend Chart (New Card) -->
+            <div class="chart-container" id="forecastChartSection" style="margin-top: 1.5rem; display: none;">
+                <div class="forecast-header" style="margin-bottom: 1rem;">
+                    <span style="font-size:1.2rem;">📈</span>
+                    <h3 style="margin:0; font-size:1rem;">Future Risk Trajectory</h3>
+                </div>
+                <div style="height: 250px; position: relative;">
+                    <canvas id="futureRiskChart"></canvas>
+                </div>
+                <div class="range-labels" style="margin-top: 10px;">
+                    <span>Today</span>
+                    <span>3 Months</span>
+                    <span>1 Year</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Results & History -->
+        <div class="panel right-panel">
+            <div class="dashboard-tabs">
+                <button class="dashboard-tab active" id="resultsTab" onclick="switchDashboardTab('results')">Current
+                    Results</button>
+                <button class="dashboard-tab" id="historyTab" onclick="switchDashboardTab('history')">History &
+                    Trends</button>
+            </div>
+
+            <div id="statusMessage" class="status-message status-error">
+                Model not loaded. Please train the model first.
+            </div>
+
+            <!-- Analysis Results -->
+            <div id="resultsSection" style="display: none;">
+                <div class="metrics-grid" id="metricsGrid">
+                    <!-- Metrics injected by JS -->
+                </div>
+
+                <div class="prediction-card">
+                    <div class="prediction-title">Assessment Result</div>
+                    <div class="prediction-result" id="predictionValue">--%</div>
+                    <div class="prediction-label" id="predictionLabel">Pending Analysis</div>
+                    <div class="confidence-badge" id="confidenceBadge">Confidence: --</div>
+                    <div class="medication-badge" id="medicationBadge" style="display: none;">Unadjusted</div>
+
+                    <div class="probability-bars">
+                        <div class="probability-item">
+                            <span class="probability-label">Control</span>
+                            <div class="probability-bar-container">
+                                <div class="probability-bar bar-control" id="barControl" style="width: 0%"></div>
+                            </div>
+                            <span class="probability-value" id="valueControl">0%</span>
+                        </div>
+                        <div class="probability-item">
+                            <span class="probability-label">Parkinson's</span>
+                            <div class="probability-bar-container">
+                                <div class="probability-bar bar-parkinsons" id="barParkinsons" style="width: 0%"></div>
+                            </div>
+                            <span class="probability-value" id="valueParkinsons">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Recommended Action Card -->
+                    <div class="action-card" id="actionCard">
+                        <div class="action-header">
+                            <span class="action-icon">💊</span>
+                            <span class="action-title">Recommended Action</span>
+                            <span class="risk-badge-pill" id="actionRiskBadge">—</span>
+                        </div>
+                        <div class="action-text" id="actionText">—</div>
+                    </div>
+
+                    <!-- Clinical Insights (XAI) -->
+                    <div class="xai-container" id="xaiContainer" style="display: none;">
+                        <div class="xai-header">
+                            <span class="xai-icon">🔍</span>
+                            <span class="xai-title">Clinical Insights</span>
+                        </div>
+                        <div class="xai-summary" id="xaiSummary">
+                            Calculating biomarker influence...
+                        </div>
+                        <div class="xai-features" id="xaiFeatures">
+                            <!-- Injected by JS -->
+                        </div>
+                        <div class="xai-context" id="xaiContext">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personalized Recommendation Panel -->
+                <div class="rec-panel" id="recPanel">
+                    <div class="rec-panel-header">
+                        <span style="font-size:1.1rem;">🧠</span>
+                        <span class="rec-panel-title">Personalized Recommendations</span>
+                        <span class="rec-panel-badge" id="recPanelBadge">—</span>
+                    </div>
+                    <ul class="rec-steps" id="recStepsList"></ul>
+                    <div class="rec-alerts" id="recAlertsList"></div>
+                </div>
+
+            </div>
+
+            <!-- History Section -->
+            <div id="historySection" style="display: none;">
+                <div class="chart-container">
+                    <h3>Risk Trend Over Time</h3>
+                    <canvas id="riskTrendChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Risk Category Timeline</h3>
+                    <canvas id="riskTimelineChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Biomarker Stability</h3>
+                    <canvas id="biomarkerChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Neuromotor Stability Index</h3>
+                    <canvas id="stabilityIndexChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3>History Log</h3>
+                        <button class="btn btn-start" style="padding: 0.5rem 1rem; font-size: 0.75rem;"
+                            onclick="downloadReport()">Download CSV</button>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 0.875rem;">
+                            <thead style="background: #f9fafb; border-bottom: 2px solid var(--border-color);">
+                                <tr>
+                                    <th style="padding: 0.75rem; text-align: left;">Date</th>
+                                    <th style="padding: 0.75rem; text-align: left;">Risk</th>
+                                    <th style="padding: 0.75rem; text-align: left;">Category</th>
+                                    <th style="padding: 0.75rem; text-align: left;">Speed</th>
+                                    <th style="padding: 0.75rem; text-align: left;">Medication</th>
+                                    <th style="padding: 0.75rem; text-align: left;">Stress</th>
+                                    <th style="padding: 0.75rem; text-align: left;">Anger</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-form-container">
+            <h2
+                style="text-align: center; color: var(--primary-color); margin-bottom: 1.5rem; font-size: 1.5rem; font-weight: 700;">
+                Welcome Back</h2>
+
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="loginTab" onclick="switchAuthTab('login')">Login</div>
+                <div class="auth-tab" id="signupTab" onclick="switchAuthTab('signup')">Sign Up</div>
+            </div>
+
+            <form class="auth-form active" id="loginForm">
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Username</label>
+                    <input type="text" id="loginUsername" class="form-control" required placeholder="Enter username">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" class="form-control" required
+                        placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn-submit" id="loginBtn">Login</button>
+            </form>
+
+            <form class="auth-form" id="signupForm">
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Choose Username</label>
+                    <input type="text" id="signupUsername" class="form-control" required placeholder="username">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Email Address</label>
+                    <input type="email" id="signupEmail" class="form-control" required placeholder="email@example.com">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" class="form-control" required
+                        placeholder="Min 6 characters">
+                </div>
+                <button type="submit" class="btn-submit" id="signupBtn">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div class="registration-modal" id="registrationModal">
+        <div class="registration-form-container">
+            <h2 style="text-align: center; margin-bottom: 1.5rem; font-size: 1.25rem;">Complete Profile</h2>
+            <form id="registrationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="age" class="form-control" required min="1" max="120">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Location</label>
+                    <input type="text" id="place" class="form-control" required placeholder="City, Country">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Occupation</label>
+                    <input type="text" id="occupation" class="form-control" required>
+                </div>
+                <button type="submit" class="btn-submit" id="submitBtn">Save Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Daily Check-in Modal -->
+    <div class="registration-modal" id="dailyCheckinModal">
+        <div class="checkin-form-container">
+            <div class="checkin-header">
+                <span class="checkin-icon">📋</span>
+                <h2>Daily Check-in</h2>
+                <p>Answer 3 quick questions before your typing assessment</p>
+            </div>
+
+            <form id="dailyCheckinForm">
+                <!-- Q1: Medication -->
+                <div class="checkin-question">
+                    <label>Have you taken your medication today? <span class="question-sub">(required)</span></label>
+                    <div class="med-options">
+                        <div class="med-option">
+                            <input type="radio" name="checkinMed" id="medYes" value="Yes" required>
+                            <label for="medYes">✅ Yes</label>
+                        </div>
+                        <div class="med-option">
+                            <input type="radio" name="checkinMed" id="medNo" value="No">
+                            <label for="medNo">❌ No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2: Stress -->
+                <div class="checkin-question">
+                    <label>Stress level right now <span class="question-sub">(1 = calm, 5 = very
+                            stressed)</span></label>
+                    <div class="range-row">
+                        <input type="range" id="checkinStress" min="1" max="5" value="1"
+                            oninput="updateRangeBadge('checkinStress','stressBadge',this.value)">
+                        <span class="range-badge" id="stressBadge">1</span>
+                    </div>
+                    <div class="range-labels"><span>Calm</span><span>Very stressed</span></div>
+                </div>
+
+                <!-- Q3: Anger -->
+                <div class="checkin-question">
+                    <label>Anger level right now <span class="question-sub">(1 = relaxed, 5 = very angry)</span></label>
+                    <div class="range-row">
+                        <input type="range" id="checkinAnger" min="1" max="5" value="1"
+                            oninput="updateRangeBadge('checkinAnger','angerBadge',this.value)">
+                        <span class="range-badge" id="angerBadge">1</span>
+                    </div>
+                    <div class="range-labels"><span>Relaxed</span><span>Very angry</span></div>
+                </div>
+
+                <button type="submit" class="btn-checkin" id="checkinSubmitBtn">
+                    Start My Assessment →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Multi-Condition Risk Dashboard Modal -->
+    <div class="registration-modal" id="multiRiskDashboardModal">
+        <div class="checkin-form-container dashboard-modal-container" style="max-width: 800px; width: 95%;">
+            <div class="checkin-header">
+                <span class="checkin-icon">🎯</span>
+                <h2>Multi-Condition Risk Dashboard</h2>
+                <p>Unified screening for neurological health biomarkers</p>
+                <button id="closeDashboardBtn" class="close-modal-btn">&times;</button>
+            </div>
+
+            <div id="multiRiskDashboardContent" class="dashboard-grid">
+                <!-- Data will be loaded via JS -->
+                <div class="dashboard-loading">
+                    <div class="spinner"></div>
+                    <p>Analyzing clinical biomarkers...</p>
+                </div>
+            </div>
+
+            <div class="dashboard-footer">
+                <p>⚠️ <strong>Disclaimer:</strong> This is an AI-powered screening tool based on typing biomarkers. It
+                    is not a clinical diagnosis. Please consult a medical professional for a formal evaluation.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

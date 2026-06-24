@@ -1,0 +1,23 @@
+# Git Commands to Push Code to GitHub
+# Run these commands in your terminal after Git is installed
+
+# Initialize git repository
+git init
+
+# Add all files (README.md already exists, so we'll keep it as is)
+git add .
+
+# Make first commit
+git commit -m "first commit"
+
+# Rename branch to main
+git branch -M main
+
+# Add remote repository
+git remote add origin https://github.com/habeeb240405-ops/Parkinson-Prediction-1.git
+
+# Push to GitHub
+git push -u origin main
+
+
+
